@@ -1,8 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Work in progress</title>
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelvin Chan — Side Projects</title>
+  <meta name="description" content="Minigames, web toys, and small experiments made just for fun by Kelvin Chan." />
 
+  <!-- KC Crimson Favicon (sharp square, matches kelvinchan.dev palette) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238b0000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='600' font-size='15' fill='%23fafad2'%3EKC%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Lora, Inter, JetBrains Mono (same typography system as kelvinchan.dev) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./CSS/styles.css" />
+</head>
 <body>
-  Work In Progress
-  Come back later
+  <!-- Top Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand" href="https://www.kelvinchan.dev/" aria-label="Back to Kelvin Chan portfolio">
+          <span class="brand-stamp" aria-hidden="true">KC</span>
+          <span class="brand-name">Kelvin Chan</span>
+        </a>
+        <span class="brand-crumb" aria-hidden="true">/</span>
+        <span class="brand-sub" data-i18n="headerSub">Side Projects</span>
+      </div>
+
+      <nav class="header-right" aria-label="Header navigation and display controls">
+        <div class="nav-links">
+          <a class="nav-link" href="https://www.kelvinchan.dev/" data-i18n="navPortfolio">
+            Portfolio <span class="arrow-up" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="controls" role="group" aria-label="Display settings">
+          <!-- Exact theme toggle button from kelvinchan.dev -->
+          <button type="button" id="theme-btn" class="theme-btn day" aria-label="Switch to night mode" title="Night mode">
+            <span class="icon-wrap" aria-hidden="true">
+              <span class="sun-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="5" fill="#f59e0b"></circle>
+                  <g stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="18.5" y1="12" x2="21.5" y2="12"></line><line x1="16.6" y1="16.6" x2="18.72" y2="18.72"></line>
+                    <line x1="12" y1="18.5" x2="12" y2="21.5"></line><line x1="7.4" y1="16.6" x2="5.28" y2="18.72"></line>
+                    <line x1="5.5" y1="12" x2="2.5" y2="12"></line><line x1="7.4" y1="7.4" x2="5.28" y2="5.28"></line>
+                    <line x1="12" y1="5.5" x2="12" y2="2.5"></line><line x1="16.6" y1="7.4" x2="18.72" y2="5.28"></line>
+                  </g>
+                </svg>
+              </span>
+              <span class="moon-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#93b4d4"></path></svg>
+              </span>
+            </span>
+          </button>
+
+          <button
+            id="textSizeToggle"
+            class="textsize-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle larger text"
+            title="Toggle larger text"
+          >
+            <span class="tt-small">T</span><span class="tt-large">T</span>
+          </button>
+
+          <div class="lang-switcher" role="group" aria-label="Language">
+            <button id="langEn" class="lang-btn active" type="button" data-lang="en">EN</button>
+            <button id="langZh" class="lang-btn" type="button" data-lang="zh">中</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="container">
+      <div class="hairline" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Clean Editorial Intro + Toolbar (no large middle logo) -->
+    <section class="intro-section" aria-labelledby="pageTitle">
+      <div class="intro-copy">
+        <h1 id="pageTitle" class="page-title" data-i18n="pageTitle">
+          Side projects, <em>made just for fun.</em>
+        </h1>
+        <p class="hero-tagline" data-i18n="heroTagline">
+          Minigames, web toys, and small browser experiments.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-meta">
+          <span class="section-index" data-i18n="sectionIndex">01 — PLAYGROUND</span>
+          <span id="projectCount" class="project-count">6 of 6</span>
+        </div>
+
+        <div class="toolbar-actions">
+          <div id="filterGroup" class="filter-group" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">ALL</button>
+            <button class="filter-btn" type="button" data-filter="minigame" role="tab" aria-selected="false" data-i18n="filterMinigame">MINIGAMES</button>
+            <button class="filter-btn" type="button" data-filter="toy" role="tab" aria-selected="false" data-i18n="filterToy">WEB TOYS</button>
+            <button class="filter-btn" type="button" data-filter="tool" role="tab" aria-selected="false" data-i18n="filterTool">TOOLS</button>
+            <button class="filter-btn" type="button" data-filter="experiment" role="tab" aria-selected="false" data-i18n="filterExperiment">EXPERIMENTS</button>
+          </div>
+
+          <button id="randomBtn" class="random-btn" type="button" data-i18n="randomBtn">
+            🎲 Surprise me
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Wrapper with Corner Mini Speedcube Toy -->
+    <section class="grid-section" aria-label="Side projects directory">
+      <div class="desk-toy-wrap">
+        <button
+          id="cubeToy"
+          class="desk-toy-btn"
+          type="button"
+          aria-label="Click to scramble mini Rubik's cube"
+          title="Click to twist!"
+        >
+          <svg id="miniCubeSvg" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="2" class="cube-frame" />
+            <g id="cubeTiles"></g>
+          </svg>
+          <span id="cubeMoves" class="cube-moves">turns: 0</span>
+        </button>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid">
+        <!-- Rendered dynamically from projects.js -->
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p data-i18n="emptyMsg">Nothing in this shelf yet — check another category or try a random pick.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer matching kelvinchan.dev -->
+  <footer class="container">
+    <div class="site-footer">
+      <p>© <span id="year">2026</span> Kelvin Chan</p>
+    </div>
+  </footer>
+
+  <!-- Preview / WIP Modal for upcoming projects -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modalBadge" class="card-badge">COMING SOON</span>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalArtwork" class="modal-artwork"></div>
+      <div class="modal-body">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div id="modalTags" class="card-tags"></div>
+        <div class="modal-note" data-i18n="modalWipNote">
+          This experiment is still on the workbench — check back soon.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modalBackBtn" class="modal-btn primary" type="button" data-i18n="modalCloseBtn">Back to Playground</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./JS/projects.js"></script>
+  <script src="./JS/app.js"></script>
 </body>
+</html>
