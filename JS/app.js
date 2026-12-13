@@ -284,6 +284,7 @@
   /* ========================================================================
      2. Mini Speedcube Corner Desk Toy
      ======================================================================== */
+     /*
   const CUBE_PALETTE = ['#8b0000', '#fafad2', '#cdb79e', '#4a5d4e', '#d49a3a', '#6b5c4c'];
 
   function drawMiniCube(scramble) {
@@ -308,7 +309,7 @@
     drawMiniCube(true);
     cubeMoves.textContent = I18N[state.lang].turnsLabel(state.cubeTurns);
   });
-
+*/
   /* ========================================================================
      3. Project Grid Rendering, Filtering & Random Spotlight
      ======================================================================== */
