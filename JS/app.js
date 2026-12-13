@@ -49,7 +49,7 @@
   };
 
   /* Bespoke SVG Banner Artworks in Kelvin's Editorial Palette */
-  const ARTWORKS = {
+  /*const ARTWORKS = {
     cube: () => `
       <svg viewBox="0 0 285 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
@@ -181,7 +181,7 @@
         <text x="142.5" y="66" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="18" fill="var(--text-muted)">experiment</text>
       </svg>
     `
-  };
+  };*/
 
   /* State */
   const state = {
